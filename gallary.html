@@ -1,0 +1,222 @@
+<!-- Floating AI Button -->
+<button id="aiToggleBtn" class="ai-toggle-btn" aria-label="Open AI Assistant">
+    🤖
+</button>
+
+<!-- Chat Widget -->
+<div class="chat-widget hidden" id="chatWidget" aria-hidden="true">
+    <div class="chat-header">
+        <div>😊 Estate Assistant</div>
+        <button id="closeChat" class="icon-btn">✕</button>
+    </div>
+
+    <div id="chatMessages" class="chat-messages"></div>
+
+    <div class="chat-controls">
+        <input id="chatInput" placeholder="Ask about prices, visits, features...">
+        <button class="btn primary">Send</button>
+    </div>
+
+    <div class="quick">
+        <button class="qr">Price</button>
+        <button class="qr">Schedule a visit</button>
+        <button class="qr">Amenities</button>
+        <button class="qr">Contact</button>
+    </div>
+</div>
+
+
+<style>
+    /* Floating Button */
+    .ai-toggle-btn {
+        position: fixed;
+        bottom: 24px;
+        right: 24px;
+        width: 64px;
+        height: 64px;
+        border-radius: 50%;
+        border: none;
+        background: linear-gradient(135deg, #0f766e, #115e59);
+        color: #fff;
+        font-size: 28px;
+        cursor: pointer;
+        box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+        z-index: 1001;
+    }
+
+    /* Chat Widget */
+    .chat-widget {
+        position: fixed;
+        bottom: 100px;
+        right: 24px;
+        width: 360px;
+        height: 520px;
+        background: #ffffff;
+        border-radius: 18px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        z-index: 1000;
+        animation: popUp 0.3s ease;
+    }
+
+    /* Hidden */
+    .hidden {
+        display: none;
+    }
+
+    /* Header */
+    .chat-header {
+        background: linear-gradient(135deg, #0f766e, #115e59);
+        color: white;
+        padding: 14px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .icon-btn {
+        background: rgba(255, 255, 255, 0.2);
+        border: none;
+        color: white;
+        border-radius: 50%;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
+    }
+
+    /* Messages */
+    .chat-messages {
+        flex: 1;
+        padding: 16px;
+        background: #f8fafc;
+    }
+
+    /* Controls */
+    .chat-controls {
+        display: flex;
+        gap: 10px;
+        padding: 14px;
+        border-top: 1px solid #e5e7eb;
+    }
+
+    .chat-controls input {
+        flex: 1;
+        padding: 10px;
+        border-radius: 10px;
+        border: 1px solid #d1d5db;
+    }
+
+    /* Buttons */
+    .btn.primary {
+        background: #0f766e;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 10px 16px;
+    }
+
+    .quick {
+        padding: 12px;
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .qr {
+        border: 1px solid #0f766e;
+        background: white;
+        color: #0f766e;
+        border-radius: 999px;
+        padding: 6px 14px;
+        cursor: pointer;
+    }
+
+    /* Animation */
+    @keyframes popUp {
+        from {
+            transform: translateY(20px);
+            opacity: 0;
+        }
+
+        to {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    }
+</style>
+
+
+
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+        const aiBtn = document.getElementById("aiToggleBtn");
+        const chatWidget = document.getElementById("chatWidget");
+        const closeChat = document.getElementById("closeChat");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatInput = document.getElementById("chatInput");
+        const sendBtn = document.querySelector(".btn.primary");
+        const quickReplies = document.querySelectorAll(".qr");
+
+        const OWNER_WHATSAPP = "2348012345678"; // 🔴 change to YOUR number
+
+        /* Toggle Chat */
+        aiBtn.onclick = () => chatWidget.classList.toggle("hidden");
+        closeChat.onclick = () => chatWidget.classList.add("hidden");
+
+        /* Add message */
+        function addMessage(text, sender = "user") {
+            const msg = document.createElement("div");
+            msg.className = `msg ${sender}`;
+            msg.textContent = text;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        /* Send to WhatsApp */
+        function sendMessage(message) {
+            if (!message.trim()) return;
+
+            addMessage(message, "user");
+            chatInput.value = "";
+
+            const autoReply = document.createElement("div");
+            autoReply.className = "msg bot";
+            autoReply.textContent = "📨 Message sent. An agent will reply shortly.";
+            chatMessages.appendChild(autoReply);
+
+            const whatsappURL = `https://wa.me/${OWNER_WHATSAPP}?text=${encodeURIComponent(
+                "New Estate Inquiry:\n\n" + message
+            )}`;
+
+            setTimeout(() => {
+                window.open(whatsappURL, "_blank");
+            }, 700);
+        }
+
+        /* Events */
+        sendBtn.onclick = () => sendMessage(chatInput.value);
+
+        chatInput.addEventListener("keydown", e => {
+            if (e.key === "Enter") sendMessage(chatInput.value);
+        });
+
+        quickReplies.forEach(btn => {
+            btn.onclick = () => sendMessage(btn.textContent);
+        });
+
+        /* Welcome */
+        setTimeout(() => {
+            const welcome = document.createElement("div");
+            welcome.className = "msg bot";
+            welcome.textContent =
+                "👋 Hi! Ask your questions and our agent (Ahmed) will respond shortly.";
+            chatMessages.appendChild(welcome);
+        }, 500);
+
+    });
+</script>

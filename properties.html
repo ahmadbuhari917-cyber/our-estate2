@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Properties | Buhari Estate</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    body {
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      font-family: 'Poppins', sans-serif;
+      margin: 0;
+      padding: 0;
+      color: #fff;
+    }
+
+    /* Page Section */
+    .page {
+      padding: 60px 20px;
+      text-align: center;
+    }
+
+    /* Title */
+    .page h1 {
+      font-size: 3rem;
+      margin-bottom: 50px;
+      background: linear-gradient(90deg, #ff9a9e, #fad0c4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: glow 2.5s infinite alternate;
+    }
+
+    /* PROPERTY CONTAINER FIX */
+    .page {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* Row Layout */
+    .page>.property {
+      display: inline-block;
+    }
+
+    /* Property Wrapper */
+    .page {
+      gap: 40px;
+    }
+
+    /* Property Cards */
+    .property {
+      width: 320px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      padding: 15px;
+      margin: 15px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.4s ease, box-shadow 0.4s ease;
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Luxury Border */
+    .property.luxury {
+      border: 2px solid rgba(255, 200, 255, 0.5);
+    }
+
+    /* Image */
+    .property img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 15px;
+      margin-bottom: 15px;
+      transition: transform 0.4s ease;
+    }
+
+    /* Text */
+    .property h3 {
+      font-size: 1.4rem;
+      margin: 10px 0;
+      color: #ffd6ff;
+    }
+
+    .property p {
+      font-size: 0.95rem;
+      color: #e0e0e0;
+    }
+
+    /* Hover Effects */
+    .property:hover {
+      transform: translateY(-12px) scale(1.03);
+      box-shadow: 0 30px 60px rgba(255, 150, 255, 0.4);
+    }
+
+    .property:hover img {
+      transform: scale(1.08);
+    }
+
+    /* Animations */
+    @keyframes float {
+      0% {
+        transform: translateY(0);
+      }
+
+      50% {
+        transform: translateY(-10px);
+      }
+
+      100% {
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes glow {
+      from {
+        text-shadow: 0 0 10px rgba(255, 200, 255, 0.6);
+      }
+
+      to {
+        text-shadow: 0 0 25px rgba(255, 200, 255, 1);
+      }
+    }
+
+    /* Responsive (mobile stacks automatically) */
+    @media (min-width: 768px) {
+      .page {
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+
+      .page h1 {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Buhari Estate</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="properties.html">Properties</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page">
+    <h1>Available Properties</h1>
+
+    <div class="property">
+      <h3>2-Bedroom Apartment</h3>
+      <p>Comfortable living space, good environment.</p>
+    </div>
+
+    <div class="property">
+      <h3>3-Bedroom Apartment</h3>
+      <p>Perfect for families, secure and spacious.</p>
+    </div>
+
+    <div class="property">
+      <h3>More Options Available</h3>
+      <p>Contact us to find the right home for you.</p>
+    </div>
+  </section>
+
+  <footer>
+
+    <section class="page">
+      <h1>OUR Homes</h1>
+
+      <div class="property luxury">
+        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6">
+        <h3>2-Bedroom Apartment</h3>
+        <p>Comfortable rooms, Wi-Fi, secure area.</p>
+      </div>
+
+      <div class="property luxury">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+        <h3>3-Bedroom Apartment</h3>
+        <p>Family-friendly, close to Islamic school.</p>
+      </div>
+
+      <div class="property luxury">
+        <img src="https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6">
+        <h3>2-Bedroom Apartment</h3>
+        <p>Comfortable rooms, Wi-Fi, secure area.</p>
+      </div>
+
+      <div class="property luxury">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+        <h3>3-Bedroom Apartment</h3>
+        <p>Family-friendly, close to Islamic school.</p>
+      </div>
+    </section>
+
+    <p>© 2026 Buhari Estate</p>
+  </footer>
+
+
+</body>
+
+</html>

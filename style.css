@@ -1,0 +1,160 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f8f9fa;
+    color: #333;
+}
+
+header {
+    background: #1f3d2b;
+    color: #fff;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav a {
+    color: #fff;
+    margin-left: 20px;
+    text-decoration: none;
+}
+
+.hero {
+    padding: 80px 20px;
+    text-align: center;
+    background: #eaf5ef;
+}
+
+.hero h1 {
+    font-size: 40px;
+}
+
+.btn {
+    display: inline-block;
+    background: #1f3d2b;
+    color: white;
+    padding: 12px 25px;
+    margin-top: 20px;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.features {
+    display: flex;
+    gap: 20px;
+    padding: 40px;
+}
+
+.card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    flex: 1;
+}
+
+.page {
+    padding: 40px;
+}
+
+.property {
+    background: white;
+    padding: 20px;
+    margin-bottom: 15px;
+    border-radius: 6px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+}
+
+.contact-form button {
+    background: #1f3d2b;
+    color: white;
+    border: none;
+    padding: 12px;
+}
+
+footer {
+    text-align: center;
+    padding: 20px;
+    background: #1f3d2b;
+    color: white;
+}
+
+.whatsapp {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #25d366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+.whatsapps {
+    position: fixed;
+    bottom: 20px;
+
+    background: #25d366;
+    color: white;
+    padding: 15px;
+    border-radius: 50%;
+    text-decoration: none;
+    font-size: 22px;
+}
+
+
+header {
+    background: #0f2e1d;
+    padding: 18px 50px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+nav a {
+    margin-left: 25px;
+    font-weight: 500;
+}
+
+.luxury-bg {
+    background: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)),
+    url("https://images.unsplash.com/photo-1600585154340-be6161a56a0c");
+    background-size: cover;
+    color: white;
+}
+
+.image-showcase {
+    display: flex;
+    gap: 15px;
+    padding: 40px;
+}
+
+.image-showcase img {
+    width: 100%;
+    border-radius: 12px;
+}
+
+.property.luxury img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 10px;
+}
+
+.whatsapp {
+    box-shadow: 0 10px 25px rgba(0, 0, 0, .3);
+}

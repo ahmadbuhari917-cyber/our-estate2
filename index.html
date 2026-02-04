@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="images/logo.png">
+    <title>Buhari Estate | Trusted Homes in Nigeria</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ================================
+   💬 Estate Chat Widget – Premium UI
+================================ */
+
+        .chat-widget {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 360px;
+            max-width: 92vw;
+            height: 520px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+            z-index: 1000;
+            animation: slideUp 0.35s ease;
+        }
+
+        /* Entrance animation */
+        @keyframes slideUp {
+            from {
+                transform: translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ================================
+   Header
+================================ */
+        .chat-header {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+        }
+
+        .chat-header div {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 15px;
+        }
+
+        /* Close button */
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.15);
+            border: none;
+            color: #ffffff;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s ease, transform 0.15s ease;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.25);
+            transform: scale(1.05);
+        }
+
+        /* ================================
+   Messages Area
+================================ */
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            overflow-y: auto;
+            background: #f8fafc;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        /* Scrollbar (modern) */
+        .chat-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* Message bubbles */
+        .msg {
+            max-width: 78%;
+            padding: 12px 14px;
+            border-radius: 14px;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .msg.bot {
+            background: #e2e8f0;
+            color: #0f172a;
+            border-top-left-radius: 4px;
+            align-self: flex-start;
+        }
+
+        .msg.user {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            border-top-right-radius: 4px;
+            align-self: flex-end;
+        }
+
+        /* ================================
+   Input Area
+================================ */
+        .chat-controls {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid #e5e7eb;
+            background: #ffffff;
+        }
+
+        .chat-controls input {
+            flex: 1;
+            padding: 12px 14px;
+            border-radius: 12px;
+            border: 1px solid #d1d5db;
+            font-size: 14px;
+            outline: none;
+            transition: border 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .chat-controls input:focus {
+            border-color: #0f766e;
+            box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.15);
+        }
+
+        /* Send button */
+        .btn.primary {
+            padding: 12px 18px;
+            border-radius: 12px;
+            border: none;
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #ffffff;
+            font-size: 14px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: transform 0.15s ease, box-shadow 0.2s ease;
+        }
+
+        .btn.primary:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(15, 118, 110, 0.35);
+        }
+
+        /* ================================
+   Quick Reply Buttons
+================================ */
+        .quick {
+            padding: 12px 14px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            background: #f8fafc;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .qr {
+            padding: 8px 14px;
+            border-radius: 999px;
+            border: 1px solid #0f766e;
+            background: #ffffff;
+            color: #0f766e;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .qr:hover {
+            background: #0f766e;
+            color: #ffffff;
+        }
+
+        /* ================================
+   Mobile Optimization
+================================ */
+        @media (max-width: 480px) {
+            .chat-widget {
+                right: 10px;
+                bottom: 10px;
+                width: 95vw;
+                height: 90vh;
+                border-radius: 16px;
+            }
+        }
+
+        /* ================================
+   🏡 Luxury Image Showcase
+================================ */
+
+        .image-showcase {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 60px 8%;
+            background: linear-gradient(180deg, #f8fafc, #ffffff);
+        }
+
+        /* Image container look */
+        .image-showcase img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 20px;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18);
+            cursor: pointer;
+            transition:
+                transform 0.45s ease,
+                box-shadow 0.45s ease,
+                filter 0.45s ease;
+        }
+
+        /* Hover luxury effect */
+        .image-showcase img:hover {
+            transform: translateY(-10px) scale(1.03);
+            box-shadow: 0 30px 70px rgba(0, 0, 0, 0.28);
+            filter: brightness(1.08) contrast(1.05);
+        }
+
+        /* ================================
+   Responsive Design
+================================ */
+
+        /* Tablet */
+        @media (max-width: 992px) {
+            .image-showcase {
+                grid-template-columns: repeat(2, 1fr);
+                padding: 50px 6%;
+            }
+
+            .image-showcase img {
+                height: 280px;
+            }
+        }
+
+        /* Mobile */
+        @media (max-width: 576px) {
+            .image-showcase {
+                grid-template-columns: 1fr;
+                padding: 40px 5%;
+            }
+
+            .image-showcase img {
+                height: 240px;
+                border-radius: 16px;
+            }
+        }
+
+        /* Floating Button */
+        .ai-toggle-btn {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            border: none;
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: #fff;
+            font-size: 28px;
+            cursor: pointer;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            z-index: 1001;
+            margin-bottom: 60px;
+        }
+
+        /* Chat Widget */
+        .chat-widget {
+            position: fixed;
+            bottom: 100px;
+            right: 24px;
+            width: 360px;
+            height: 520px;
+            background: #ffffff;
+            border-radius: 18px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            z-index: 1000;
+            animation: popUp 0.3s ease;
+        }
+
+        /* Hidden */
+        .hidden {
+            display: none;
+        }
+
+        /* Header */
+        .chat-header {
+            background: linear-gradient(135deg, #0f766e, #115e59);
+            color: white;
+            padding: 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .icon-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            border-radius: 50%;
+            width: 32px;
+            height: 32px;
+            cursor: pointer;
+        }
+
+        /* Messages */
+        .chat-messages {
+            flex: 1;
+            padding: 16px;
+            background: #f8fafc;
+        }
+
+        /* Controls */
+        .chat-controls {
+            display: flex;
+            gap: 10px;
+            padding: 14px;
+            border-top: 1px solid #e5e7eb;
+        }
+
+        .chat-controls input {
+            flex: 1;
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #d1d5db;
+        }
+
+        /* Buttons */
+        .btn.primary {
+            background: #0f766e;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 16px;
+        }
+
+        .quick {
+            padding: 12px;
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .qr {
+            border: 1px solid #0f766e;
+            background: white;
+            color: #0f766e;
+            border-radius: 999px;
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+
+        /* Animation */
+        @keyframes popUp {
+            from {
+                transform: translateY(20px);
+                opacity: 0;
+            }
+
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+
+        /* Logo Box */
+        .logo-box {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* Logo Image */
+        .logo-box img {
+            width: 50px;
+            height: 50px;
+            object-fit: contain;
+        }
+
+        /* Logo Text */
+        .logo-text {
+            font-size: 22px;
+            font-weight: 700;
+            color: #e8eeed;
+            letter-spacing: 0.5px;
+            white-space: nowrap;
+        }
+
+        /* ================================
+   🏡 Luxury Property Showcase
+================================ */
+
+        .property-showcase {
+            padding: 90px 8%;
+            background: linear-gradient(180deg, #ffffff, #f1f5f9);
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            margin-bottom: 60px;
+            background: linear-gradient(90deg, #0f766e, #22c55e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grid */
+        .property-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 40px;
+        }
+
+        /* Card */
+        .property-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            border-radius: 22px;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.15);
+            transition: transform 0.45s ease, box-shadow 0.45s ease;
+            animation: fadeUp 0.9s ease;
+        }
+
+        .property-card:hover {
+            transform: translateY(-14px) scale(1.03);
+            box-shadow: 0 45px 90px rgba(15, 118, 110, 0.35);
+        }
+
+        /* Image */
+        .property-card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        /* Info */
+        .property-info {
+            padding: 22px;
+            text-align: left;
+        }
+
+        .property-info h3 {
+            font-size: 1.4rem;
+            color: #0f766e;
+            margin-bottom: 6px;
+        }
+
+        .property-info p {
+            font-size: 1rem;
+            margin-bottom: 6px;
+            color: #334155;
+        }
+
+        .property-info span {
+            font-size: 0.95rem;
+            color: #64748b;
+        }
+
+        /* Load More Button */
+        .load-more-btn {
+            margin-top: 60px;
+            padding: 16px 36px;
+            border-radius: 999px;
+            border: none;
+            background: linear-gradient(135deg, #0f766e, #22c55e);
+            color: #fff;
+            font-size: 1.05rem;
+            cursor: pointer;
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
+            transition: transform 0.3s ease;
+        }
+
+        .load-more-btn:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Animation */
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ================================
+   🌸 ANIME UI THEME – PREMIUM
+================================ */
+
+        :root {
+            --anime-primary: #22c55e;
+            --anime-secondary: #0f766e;
+            --anime-glow: rgba(34, 197, 94, 0.55);
+            --anime-pink: #ec4899;
+        }
+
+        /* ===== Smooth Anime Page Motion ===== */
+        body {
+            animation: animeFade 1.2s ease both;
+        }
+
+        @keyframes animeFade {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== Anime Hero Text ===== */
+        .hero h1 {
+            animation: animeFloat 4s ease-in-out infinite;
+            text-shadow:
+                0 0 18px rgba(255, 255, 255, 0.35),
+                0 0 35px var(--anime-glow);
+        }
+
+        @keyframes animeFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        /* ===== Anime Feature Cards ===== */
+        .features .card {
+            position: relative;
+            overflow: hidden;
+            animation: cardIn 0.9s ease both;
+        }
+
+        .features .card::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.35),
+                    transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .features .card:hover::before {
+            transform: translateX(100%);
+        }
+
+        @keyframes cardIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.96);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== Anime Property Cards ===== */
+        .property-card {
+            position: relative;
+        }
+
+        .property-card::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            border-radius: 22px;
+            box-shadow: 0 0 0 0 var(--anime-glow);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .property-card:hover::after {
+            opacity: 1;
+            box-shadow:
+                0 0 35px var(--anime-glow),
+                inset 0 0 25px rgba(255, 255, 255, 0.25);
+        }
+
+        /* ===== Anime Image Shine ===== */
+        .property-card img {
+            animation: imgIdle 6s ease-in-out infinite;
+        }
+
+        @keyframes imgIdle {
+
+            0%,
+            100% {
+                filter: brightness(1);
+            }
+
+            50% {
+                filter: brightness(1.05);
+            }
+        }
+
+        /* ===== Anime Chat Widget ===== */
+        .chat-widget {
+            border: 2px solid transparent;
+            background:
+                linear-gradient(#ffffff, #ffffff) padding-box,
+                linear-gradient(135deg, var(--anime-primary), var(--anime-pink)) border-box;
+            animation: animePop 0.5s ease;
+        }
+
+        @keyframes animePop {
+            from {
+                transform: scale(0.9) translateY(30px);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* ===== Anime Chat Messages ===== */
+        .msg {
+            animation: bubblePop 0.35s ease;
+        }
+
+        @keyframes bubblePop {
+            from {
+                transform: scale(0.85);
+                opacity: 0;
+            }
+
+            to {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+
+        .msg.bot {
+            box-shadow: 0 0 15px rgba(15, 118, 110, 0.25);
+        }
+
+        .msg.user {
+            box-shadow: 0 0 20px var(--anime-glow);
+        }
+
+        /* ===== Anime AI Floating Button ===== */
+        .ai-toggle-btn {
+            position: relative;
+            animation: aiFloat 3s ease-in-out infinite;
+        }
+
+        @keyframes aiFloat {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-8px);
+            }
+        }
+
+        .ai-toggle-btn::after {
+            content: "";
+            position: absolute;
+            inset: -6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--anime-primary), var(--anime-pink));
+            filter: blur(14px);
+            opacity: 0.75;
+            z-index: -1;
+            animation: pulseGlow 2.2s ease-in-out infinite;
+
+        }
+
+        @keyframes pulseGlow {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: scale(1.25);
+                opacity: 1;
+            }
+        }
+
+        /* ===== Anime Buttons ===== */
+        .btn,
+        .load-more-btn {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::after,
+        .load-more-btn::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(120deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.5),
+                    transparent);
+            transform: translateX(-120%);
+            transition: transform 0.6s ease;
+        }
+
+        .btn:hover::after,
+        .load-more-btn:hover::after {
+            transform: translateX(120%);
+        }
+
+        /* ===== Anime Logo Glow ===== */
+        .logo-box img {
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.4));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 18px var(--anime-glow));
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo-box">
+            <img src="images/logo.png" alt="Buhari Estate Logo">
+            <span class="logo-text">Buhari Estate</span>
+        </div>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="properties.html">Properties</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+    </header>
+
+    <section class="hero luxury-bg">
+        <h1>Homes Built on Trust & Comfort</h1>
+        <p>Quality 2-Bedroom & 3-Bedroom Rentals for Families</p>
+        <a href="properties.html" class="btn">Explore Homes</a>
+    </section>
+
+    <section class="features">
+        <div class="card">
+            <h3>🏡 Quality Houses</h3>
+            <p>Modern apartments with clean surroundings.</p>
+        </div>
+        <div class="card">
+            <h3>📶 Free Wi-Fi</h3>
+            <p>Reliable internet access for residents.</p>
+        </div>
+        <div class="card">
+            <h3>🕌 Islamic Community</h3>
+            <p>Close to mosque & Islamic schools.</p>
+        </div>
+    </section>
+
+    <section class="property-showcase">
+
+        <h2 class="section-title">Featured Properties</h2>
+
+        <div class="property-grid" id="propertyGrid">
+
+            <!-- Property Card -->
+            <div class="property-card">
+                <img src="images1/OLA.jpeg" alt="Luxury House">
+                <div class="property-info">
+                    <h3>₦2,000,000 / year</h3>
+                    <p>2-Bedroom Apartment</p>
+                    <span>📍 Abuja, Nigeria</span>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6" alt="Modern Home">
+                <div class="property-info">
+                    <h3>₦1,200,000 / year</h3>
+                    <p>3-Bedroom Family Home</p>
+                    <span>📍 Kuje, Abuja</span>
+                </div>
+            </div>
+
+            <div class="property-card">
+                <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c" alt="Apartment">
+                <div class="property-info">
+                    <h3>₦950,000 / year</h3>
+                    <p>Luxury Apartment</p>
+                    <span>📍 Pasali, Abuja</span>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Load More -->
+        <button class="load-more-btn" id="loadMore">Load More Properties</button>
+
+    </section>
+
+
+    <a href="https://wa.me/+2347035047564" class="whatsapp">💬</a>
+    <!-- Floating AI Button -->
+    <button id="aiToggleBtn" class="ai-toggle-btn" aria-label="Open AI Assistant">
+        🤖
+    </button>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget hidden" id="chatWidget" aria-hidden="true">
+        <div class="chat-header">
+            <div>😊 Estate Assistant</div>
+            <button id="closeChat" class="icon-btn">✕</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages"></div>
+
+        <div class="chat-controls">
+            <input id="chatInput" placeholder="Ask about prices, visits, features...">
+            <button class="btn primary">Send</button>
+        </div>
+
+        <div class="quick">
+            <button class="qr">Price</button>
+            <button class="qr">Schedule a visit</button>
+            <button class="qr">Amenities</button>
+            <button class="qr">Contact</button>
+        </div>
+    </div>
+
+
+    <footer>
+        <p>© 2026 Buhari Estate | Nigeria</p>
+    </footer>
+    <script>
+
+        const loadMoreBtn = document.getElementById("loadMore");
+        const propertyGrid = document.getElementById("propertyGrid");
+
+        const moreProperties = [
+            {
+                img: "https://images.unsplash.com/photo-1600585154084-4e5fe7c39198",
+                price: "₦1,500,000 / year",
+                type: "Luxury Duplex",
+                location: "📍 Abuja"
+            },
+            {
+                img: "https://images.unsplash.com/photo-1613977257363-707ba9348227",
+                price: "₦1,100,000 / year",
+                type: "Modern Apartment",
+                location: "📍 Kuje"
+            }
+        ];
+
+        loadMoreBtn.addEventListener("click", () => {
+            moreProperties.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "property-card";
+                card.innerHTML = `
+        <img src="${p.img}">
+        <div class="property-info">
+          <h3>${p.price}</h3>
+          <p>${p.type}</p>
+          <span>${p.location}</span>
+        </div>
+      `;
+                propertyGrid.appendChild(card);
+            });
+
+            loadMoreBtn.style.display = "none";
+        });
+
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const aiBtn = document.getElementById("aiToggleBtn");
+            const chatWidget = document.getElementById("chatWidget");
+            const closeChat = document.getElementById("closeChat");
+
+            aiBtn.addEventListener("click", () => {
+                chatWidget.classList.toggle("hidden");
+            });
+
+            closeChat.addEventListener("click", () => {
+                chatWidget.classList.add("hidden");
+            });
+        });
+
+
+
+        const chatWidget = document.getElementById("chatWidget");
+        const chatMessages = document.getElementById("chatMessages");
+        const chatInput = document.getElementById("chatInput");
+        const sendBtn = document.querySelector(".btn.primary");
+        const closeChat = document.getElementById("closeChat");
+        const quickReplies = document.querySelectorAll(".qr");
+
+        // 🧠 AI Knowledge Base
+        const aiReplies = [
+            {
+                keywords: ["hi", "hello", "hey"],
+                reply: "Hello 👋 I’m your Estate Assistant. How can I help you today?"
+            },
+            {
+                keywords: ["price", "rent", "cost"],
+                reply: "🏠 Our rent prices depend on the apartment type. 2-bedroom and 3-bedroom options are available. Would you like current prices or to book a visit?"
+            },
+            {
+                keywords: ["visit", "schedule", "inspection"],
+                reply: "📅 Sure! We can schedule a property visit. Please tell me your preferred date and time."
+            },
+            {
+                keywords: ["amenities", "features", "facilities"],
+                reply: "✨ Our estate includes clean water, 24/7 security, parking space, peaceful environment, and proximity to mosques and schools."
+            },
+            {
+                keywords: ["contact", "phone", "number"],
+                reply: "📞 You can contact us via WhatsApp or phone. Would you like me to share the contact details?"
+            },
+            {
+                keywords: ["location", "where"],
+                reply: "📍 Buhari Estate is located in a calm and secure area, close to Islamic schools and mosques."
+            }
+        ];
+
+        // 💬 Add message bubble
+        function addMessage(text, sender = "bot") {
+            const msg = document.createElement("div");
+            msg.className = `msg ${sender}`;
+            msg.textContent = text;
+            chatMessages.appendChild(msg);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // 🤖 AI Response Logic
+        function getAIResponse(userText) {
+            const text = userText.toLowerCase();
+
+            for (let item of aiReplies) {
+                if (item.keywords.some(word => text.includes(word))) {
+                    return item.reply;
+                }
+            }
+
+            return "🤔 I understand your question. Please ask about prices, visits, amenities, or contact information.";
+        }
+
+        // 📤 Send Message
+        function sendMessage(text) {
+            if (!text.trim()) return;
+
+            addMessage(text, "user");
+            chatInput.value = "";
+
+            setTimeout(() => {
+                const reply = getAIResponse(text);
+                addMessage(reply, "bot");
+            }, 600);
+        }
+
+        // Button click
+        sendBtn.addEventListener("click", () => {
+            sendMessage(chatInput.value);
+        });
+
+        // Enter key
+        chatInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+                sendMessage(chatInput.value);
+            }
+        });
+
+        // Quick replies
+        quickReplies.forEach(btn => {
+            btn.addEventListener("click", () => {
+                sendMessage(btn.textContent);
+            });
+        });
+
+        // Close chat
+        closeChat.addEventListener("click", () => {
+            chatWidget.classList.add("hidden");
+            chatWidget.setAttribute("aria-hidden", "true");
+        });
+
+        // 👋 Welcome message
+        setTimeout(() => {
+            addMessage("😊 Welcome to Buhari Estate! Ask me about prices, visits, amenities, or contact details.");
+        }, 500);
+
+
+
+    </script>
+
+</body>
+
+</html>

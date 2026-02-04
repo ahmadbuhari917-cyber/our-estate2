@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>About Us | Buhari Estate</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap');
+
+    /* ================= RESET ================= */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    /* ================= BODY ================= */
+    body {
+      font-family: 'Poppins', sans-serif;
+      line-height: 1.7;
+      background: linear-gradient(135deg, #0f172a, #020617);
+      color: #e5e7eb;
+      overflow-x: hidden;
+    }
+
+    /* ================= HEADER ================= */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      padding: 18px 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(14px);
+      animation: slideDown 0.9s ease;
+    }
+
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 600;
+      color: #f9fafb;
+    }
+
+    nav a {
+      margin-left: 22px;
+      text-decoration: none;
+      color: #cbd5f5;
+      font-weight: 400;
+      position: relative;
+      transition: 0.3s;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -6px;
+      width: 0;
+      height: 2px;
+      background: #22d3ee;
+      transition: width 0.3s ease;
+    }
+
+    nav a:hover {
+      color: #fff;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    /* ================= PAGE ================= */
+    .page {
+      max-width: 1100px;
+      margin: 80px auto;
+      padding: 50px 40px;
+      background: rgba(255, 255, 255, 0.06);
+      backdrop-filter: blur(18px);
+      border-radius: 28px;
+      animation: fadeUp 1.2s ease;
+    }
+
+    /* ================= HEADINGS ================= */
+    .page h1 {
+      font-size: 3rem;
+      margin-bottom: 25px;
+      background: linear-gradient(90deg, #38bdf8, #22d3ee);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .page h2 {
+      font-size: 2rem;
+      margin: 45px 0 20px;
+      color: #67e8f9;
+    }
+
+    /* ================= TEXT ================= */
+    .page p {
+      margin-bottom: 18px;
+      font-size: 1.05rem;
+      color: #e5e7eb;
+      opacity: 0.95;
+    }
+
+    /* ================= IMAGE SHOWCASE ================= */
+    .image-showcase {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      margin: 35px 0;
+    }
+
+    .image-showcase img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+      transition: transform 0.45s ease, box-shadow 0.45s ease;
+      animation: fadeIn 1.2s ease;
+    }
+
+    .image-showcase img:hover {
+      transform: translateY(-10px) scale(1.05);
+      box-shadow: 0 30px 70px rgba(56, 189, 248, 0.4);
+    }
+
+    /* ================= FOOTER ================= */
+    footer {
+      margin-top: 80px;
+      text-align: center;
+      padding: 25px;
+      background: rgba(15, 23, 42, 0.9);
+      color: #cbd5f5;
+      font-size: 0.95rem;
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(50px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-40px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: scale(0.96);
+      }
+
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    /* ================= MOBILE ================= */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .page {
+        margin: 40px 15px;
+        padding: 35px 22px;
+      }
+
+      .page h1 {
+        font-size: 2.2rem;
+      }
+
+      .page h2 {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header>
+    <div class="logo">Buhari Estate</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="about.html">About</a>
+      <a href="properties.html">Properties</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="page">
+    <h1>About Buhari Estate</h1>
+
+    <p>
+      Buhari Estate is a trusted real estate business in Nigeria focused on renting
+      quality homes to individuals and families.
+    </p>
+
+    <p>
+      We rent 2-bedroom, 3-bedroom apartments and more, ensuring our customers
+      feel safe, comfortable, and confident in their choice.
+    </p>
+
+    <p>
+      Our goal is simple: provide honest service, good homes, and peace of mind.
+    </p>
+
+    <h2>Islamic-Friendly Environment</h2>
+
+    <section class="image-showcase">
+
+      <!-- School / Education Buildings -->
+      <img src="https://images.unsplash.com/photo-1604147706283-d7119b5b822c?w=1200&fit=crop"
+        alt="Islamic School Exterior">
+      <img src="https://images.unsplash.com/photo-1589939705384-5185137a7f0f?w=1200&fit=crop"
+        alt="Educational Building Exterior">
+      <img src="https://images.unsplash.com/photo-1560448075-bb485b067938?w=1200&fit=crop" alt="School Campus Exterior">
+
+      <!-- Classroom Interiors -->
+      <img src="https://images.unsplash.com/photo-1588072432836-e10032774350?w=1200&fit=crop"
+        alt="Modern Classroom Interior">
+      <img src="https://images.unsplash.com/photo-1596495578065-2c9bba8c0c27?w=1200&fit=crop"
+        alt="Students in Classroom">
+      <img src="https://images.unsplash.com/photo-1556761175-4b46a572b786?w=1200&fit=crop" alt="Educational Classroom">
+      <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=1200&fit=crop" alt="School Classroom">
+
+      <!-- Mosque / Masjid -->
+      <img src="https://images.unsplash.com/photo-1548013146-72479768bada?w=1200&fit=crop" alt="Mosque Exterior">
+      <img src="https://images.unsplash.com/photo-1564769662533-4f00a87b4056?w=1200&fit=crop"
+        alt="Islamic Mosque Architecture">
+      <img src="https://images.unsplash.com/photo-1584555684040-bad07f46a21b?w=1200&fit=crop" alt="Mosque Courtyard">
+      <img src="https://images.unsplash.com/photo-1603112579965-7e9e0bb7a9bb?w=1200&fit=crop" alt="Masjid Exterior">
+
+    </section>
+
+    <p>
+      Our estate is located near Islamic schools and mosques,
+      making it ideal for Muslim families who value education,
+      peace, and community.
+    </p>
+  </section>
+
+  <footer>
+    <p>© 2025 Buhari Estate</p>
+  </footer>
+
+</body>
+
+</html>
